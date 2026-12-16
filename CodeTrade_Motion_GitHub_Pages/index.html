@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeTrade Motion Preview</title>
+<link rel="stylesheet" href="./motion.css">
+<script src="./motion.js" defer></script>
+<style>
+:root { font-family: Inter, system-ui, sans-serif; color: #141738; background: #f3f5fc; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #5544d0; outline-offset: 5px; }
+header, footer { padding: 18px clamp(20px, 6vw, 90px); }
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #d2d8ec; }
+header strong { font-size: .93rem; }
+header a, footer a { font-size: .86rem; text-underline-offset: .3em; }
+.hero { min-height: 610px; display: grid; align-items: center; padding: clamp(25px, 6vw, 100px); background: radial-gradient(ellipse at 83% 40%, #e0ddff, transparent 55%), linear-gradient(145deg,#fafaff,#e4edff); }
+.hero p { margin: 20px 0 28px; max-width: 38ch; color: #40476d; line-height: 1.65; }
+h1 { font-size: clamp(3.5rem, 7vw, 7.5rem); line-height: .92; letter-spacing: -.08em; margin: 0; max-width: 8ch; }
+.button { display: inline-block; border-radius: 99px; background: #30287b; color: white; padding: .85rem 1.25rem; font-weight: 650; text-decoration: none; }
+[data-motion-pause] { display: block; margin-top: 14px; border: 1px solid #777fa8; padding: .5rem .8rem; border-radius: 99px; background: #fafaff; color: #30287b; font: inherit; cursor: pointer; }
+[data-motion-pause][aria-pressed="true"] { background: #d9dbff; }
+@media (prefers-reduced-motion: reduce) { [data-motion-pause] { display: none; } }
+.button:hover { background: #4337a0; }
+.effects { padding: 64px clamp(20px, 6vw, 90px); }
+h2 { margin: 0 0 24px; font-size: clamp(1.9rem, 3vw, 3.2rem); letter-spacing: -.05em; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: #fff; border: 1px solid #d7dbed; border-radius: 23px; padding: 24px; }
+.card h3 { margin: 0; }
+.card p { color: #454b67; line-height: 1.55; margin-bottom: 0; }
+footer { border-top: 1px solid #d2d8ec; display: flex; gap: 20px; flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .hero { min-height: 630px; align-items: start; padding-top: 60px; }
+  .hero p { margin: 14px 0 20px; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header data-motion-glass>
+  <strong>CodeTrade motion preview</strong>
+  <a href="https://www.codetrade.io/">Live website</a>
+</header>
+<main>
+  <section class="hero" data-motion-scene>
+    <div>
+      <h1>Design in motion.</h1>
+      <p>Preview a 3D hero, translucent navigation, and interactive cards for the CodeTrade website.</p>
+      <a class="button" href="#effects">Explore effects</a>
+      <button type="button" data-motion-pause aria-pressed="false">Pause 3D animation</button>
+    </div>
+  </section>
+  <section class="effects" id="effects" aria-labelledby="effects-heading">
+    <h2 id="effects-heading" data-motion-reveal>Motion effects</h2>
+    <div class="cards">
+      <article class="card" data-motion-reveal data-motion-tilt><h3>3D hero</h3><p>A rotating particle sculpture responds to the pointer.</p></article>
+      <article class="card" data-motion-reveal data-motion-tilt><h3>Card depth</h3><p>Cards tilt subtly as you move the pointer across them.</p></article>
+      <article class="card" data-motion-reveal data-motion-tilt><h3>Section reveals</h3><p>Content shifts gently into place as it enters the viewport.</p></article>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://developer.apple.com/design/human-interface-guidelines">Apple Human Interface Guidelines</a>
+  <a href="https://antigravity.google/">Google Antigravity</a>
+</footer>
+</body>
+</html>
